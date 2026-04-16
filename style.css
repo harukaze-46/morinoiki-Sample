@@ -1,0 +1,727 @@
+*, 
+*::before, 
+*::after {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+}
+body {
+    font-family: "Zen Old Mincho", serif;
+    background: #f3f4f3;
+}
+li {
+    list-style: none;
+}
+a {
+    text-decoration: none;
+}
+.inner-wrapper {
+    width: 1240px;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  @media screen and (max-width:767px) {
+    .inner-wrapper {
+      width: 100%;
+    }
+  }
+/* --------------- ヘッダー ----------------*/
+.header-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+
+/*------------　メニュー外見 --------------*/
+.hamburger {
+    position: relative;
+    z-index: 3000;
+    width: 60px;
+  height: 60px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.menu-wrapper {
+width: 60px;;
+height: 20px;
+position: relative;
+}
+.menu-wrapper span {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: #333333;
+    transition: all 0.4s;
+}
+
+.menu-wrapper span:nth-child(1) { top: 0; }
+.menu-wrapper span:nth-child(2) { top: 9px; }
+.menu-wrapper span:nth-child(3) { bottom: 0; }
+
+/* ボタンが押された時(✕印) */
+.hamburger.is-open span:nth-child(1) { transform: translateY(9px) rotate(45deg); background-color: #fff; }
+.hamburger.is-open span:nth-child(2) { opacity: 0; }
+.hamburger.is-open span:nth-child(3) { transform: translateY(-11px) rotate(-45deg); background-color: #fff; }
+
+
+
+
+/*------------　メニュー中身 --------------*/
+.menu {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100vh;
+    background: 
+    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
+    url(./images/menu-back.jpg) no-repeat center center / cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+    z-index: 2500;
+}
+.menu.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+.menu-list {
+    padding: 0;
+    text-align: center;
+}
+.menu li {
+    margin: 50px 0;
+}
+.menu li a {
+    color: #ffffff;
+    font-size: 30px;
+    display: block;
+    position: relative;
+    padding-bottom: 5px;
+}
+/* ホバー時に出る線の土台 */
+.menu li a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;          
+    width: 0;         
+    height: 1px;        
+    background: #ffffff;   
+    transition: all 0.3s ease; 
+    transform: translateX(-50%); 
+}
+/* ホバーした時の動き */
+.menu li a:hover::after {
+    width: 100%;  
+}
+.menu li a:hover {
+    opacity: 0.8;
+}
+.menu-sub {
+    display: block;
+    font-size: 12px;
+    margin-top: 5px;
+    letter-spacing: 0.1em;
+}
+@media screen and (max-width: 767px) {
+    .menu li a  {
+        font-size: 25px;
+    }
+    .menu-list img {
+        width: 170px;
+    }
+}
+/* ----------宿泊予約ボタン---------------- */
+.header-btm a {
+    border: 1px solid #2f4e39;
+    padding:  10px  90px;
+    border-radius: 30px;
+    color: #2f4e39;
+    display: inline-flex;
+    position: relative;
+    transform:  all 0.3s ease;
+    overflow: hidden;
+}
+.header-btm a::after {
+content: "";
+position: absolute;
+right: 20px;
+width: 8px;
+height: 8px;
+border-top: 2px solid #2f4e39;  
+border-right: 2px solid #2f4e39;
+transform:  translateY(-50%) rotate(45deg);
+top: 50%;
+transition:  all 0.3s ease;
+}
+.header-btm a:hover::after {
+    right: 12px;                  /* ★矢印をさらに右へ動かす */
+}
+@media screen and (max-width: 767px) {
+    .header-btm a {
+        padding: 5px 40px;
+    }
+    .header-left-icon img {
+        width: 70px;
+    }
+}
+
+/* ----------　ファーストビュー---------------- */
+.first-view {
+    width: 100%;
+    height: 90vh;
+    overflow: hidden;
+}
+.first-view-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+
+    font-family: "Shippori Mincho", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+.fv-left {
+    flex-basis: 15%;
+    writing-mode: vertical-rl;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.fv-left h1 {
+    font-size: 35px;
+    color: #333333;
+    font-weight: normal;
+    margin-top: 80px;
+    margin-left: 30px;
+    letter-spacing: 0.2em;
+}
+.fv-left p {
+    font-size: 16px;
+    margin-top: 180px;
+    color: #333333;
+    line-height: 2.2;
+    letter-spacing: 0.1em;
+}
+
+.fv-right {
+    flex-basis: 75%;
+    height: 80%;
+    position: relative;
+}
+.slideshow {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+.slide-img  {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation:  slideShow 15s infinite;
+}
+
+.img-01 { 
+    background-image: url(./images/top-stay-img.jpg); 
+    animation-delay: 0s;
+}
+.img-02 {
+    background-image: url(./images/top-img-2.jpg);
+    animation-delay: 5s;
+}
+.img-03 {
+    background-image: url(./images/top-img-3.jpg);
+    animation-delay: 10s;
+}
+
+@keyframes slideShow  {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    33% { opacity: 1; }
+    43% { opacity: 0; }
+    100% { opacity: 0; }
+}
+@media screen and (max-width:767px) {
+    .first-view  {
+        height: auto;
+        min-height: auto;
+    }
+    .first-view-wrapper  {
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 40px;
+    }
+    .fv-right {
+        flex-basis: auto;
+        width: 90%;
+        height: 400px;
+        order: 1;
+    }
+    .fv-left   {
+        flex-basis: auto;
+        writing-mode: horizontal-tb;
+        width: 90%;
+        height: auto;
+        order: 2;
+        margin-top: 30px;
+        padding-bottom: 50px;
+    }
+     .fv-left  h1  {
+        font-size: 30px;
+        margin-top: 0;
+        margin-left: 0;
+        line-height: 1.5;
+     }
+     .fv-left p {
+        font-size: 14px;
+        margin-top: 20px;
+        line-height: 1.8;
+     }
+}
+
+/* ----------　about-1  ---------------- */
+.about {
+    margin-top: 70px;
+}
+.text-1 h1 {
+    font-weight: normal;
+    color: #2f4e39;
+}
+.about-copy {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 200px;
+}
+.about-img {
+    position: relative;
+    width: 500px;  /* 土台の幅を指定しないと画像が迷子になります */
+    height: 500px;
+}
+.about-img img {
+    position: absolute; 
+}
+.about-img-01 {
+    top: 20px;
+    left: 0;
+}
+.about-img-02 {
+    top: 300px;
+    left:  150px;
+}
+@media screen and (max-width:767px) {
+    .about {
+        margin-top: 50px;
+        padding: 0 20px;
+    }
+    .about-copy { 
+        flex-direction: column;
+        gap: 100px;
+    }
+    .about-img {
+        width: 100%;
+        height: 450px;
+        margin: 0 auto;
+    }
+    .about-img img {
+        width: 70%;
+        height: auto;
+    }
+    .about-img-01 {
+        top: 0;
+        left:  0;
+    }
+    .about-img-02 {
+        top: 200px;
+        left: 25%;
+    }
+    .text-1 {
+        text-align: center; /* スマホでは中央揃えが綺麗です */
+    }
+    .text-1 h1 {
+        font-size: 24px;
+        line-height: 1.6;
+    }
+}
+
+/* ----------　about-2 ---------------- */
+.about-2 {
+    margin-top: 80px;
+}
+.about-content {
+    display: flex;
+    gap: 100px;
+}
+.about-text-2  {
+    padding-top: 20px;
+}
+.about-text-2 p {
+    color: #333333;
+    line-height: 2.2;
+    letter-spacing: 0.1em;
+}
+@media screen and (max-width:767px) {
+    .about-2 {
+        margin-top: 0px;
+    }
+    .about-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .img-about-2 img {
+        width: 100%;
+    }
+    .about-text-2 p  {
+        line-height: 1.5;
+        font-size: 14px;
+    }
+  }
+
+
+  /* ----------　view-more  ---------------- */
+  .view-more {
+    margin:  150px 0;
+  }
+.view-more-conteiner {
+    display: flex;
+    justify-content: space-between;
+}
+.view-more-title {
+    text-align: center;
+    color: #333333;
+    margin-bottom: 20px;
+}
+.view-more-title h2 {
+    font-weight: normal;
+    font-size: 30px;
+    padding-bottom: 5px;
+}
+.view-more-title p {
+    font-size: 12px;
+}
+.view-more-main p {
+    color: #333333;
+    padding: 20px 0  40px 0;
+    line-height: 1.7;
+}
+@media screen and (max-width:767px) {
+  .view-more {
+    margin: 100px 0;
+  }
+  .view-more-conteiner {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+  }
+}
+/* --- ボタン本体の調整 --- */
+.view-more-btn a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    color: #2f4e39;
+    border: 1px solid #2f4e39;
+    padding: 10px 60px; 
+    border-radius: 30px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    width: 280px; 
+}
+
+/* --- 矢印（dli-arrow-right）の配置 --- */
+.dli-arrow-right {
+    display: inline-block;
+    position: absolute; 
+    right: 20px;     
+    top: 50%;
+    transform: translateY(-50%); 
+    width: 1.5em;    
+    height: 1px;      
+    background: currentColor;
+    transition: all 0.3s ease; 
+}
+
+.dli-arrow-right::before {
+    content: '';
+    width: 0.5em;
+    height: 0.5em;
+    border: 1px solid currentColor;
+    border-left: 0;
+    border-bottom: 0;
+    transform: rotate(45deg);
+    position: absolute;
+    top: -0.22em; 
+    right: 0;
+    box-sizing: border-box;
+}
+
+/* --- ホバー時の動き --- */
+.view-more-btn a:hover {
+    background-color: #2f4e39;
+    color: #ffffff; 
+}
+
+.view-more-btn a:hover .dli-arrow-right {
+    right: 10px; 
+}
+
+
+  /* ----------　information"---------------- */
+  .map  {
+    position: relative;
+    width: 100%;
+    padding-top: 20%;
+    overflow: hidden;
+  }
+  .map iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .information {
+    margin: 120px 0;
+  }
+  .info-hotel {
+    margin-top: 50px;
+  }
+.information-container,.info-container  {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    color: #333333;
+    font-weight: normal;
+}
+.info-content h2,.information-content h2{
+    padding-bottom: 5px;
+}
+.information-content h4,.info-content h4 {
+    padding-bottom: 15px;
+    font-size: 12px;
+}
+.information-content  p {
+    line-height: 1.7;
+}
+.information-content {
+    flex-basis: 45%;
+}
+.info-content {
+    flex-basis: 45%;
+}
+.info-box-2 {
+    padding: 20px 0;
+}
+  .info-sub-box {
+    flex-basis: 55%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .info-box {
+    width: calc(50% - 10px);
+    flex-grow: 1;
+    padding: 25px 20px;
+  }
+  .info-box h4 {
+    padding-bottom: 10px;
+  }
+  .check-in {
+    font-weight: bold;
+    font-size: 18px;
+  }
+  @media screen and (max-width:767px) {
+    .map  {
+        padding-top: 90%;
+      }
+      .information {
+        margin: 50px 0;
+        padding: 20px;
+      }
+      .information-container,.info-container  {
+        flex-direction: column;
+        gap: 30px;
+      }
+      .information-content, 
+    .info-content { 
+        flex-basis: 100%;
+        width: 100%;
+    }
+    .info-sub-box {
+        flex-basis: 100%;
+        width: 100%;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .info-box {
+        width: 100%;
+        padding: 20px;
+    }
+    .info-box h4 {
+        font-size: 16px;
+    }
+  }
+
+    /* ----------　footer　---------------- */
+footer {
+    width: 100%;
+    background: #2f4e39;
+    padding: 50px 0;
+    color: #ffffff;
+}
+.footer-container {
+    display: flex;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.footer-content {
+    flex-basis: 350px;
+    text-align: left;
+}
+.footer-content img {
+    margin: 0;
+    display: block;
+}
+.footer-content p {
+    margin-top: 30px;
+    line-height: 2;
+    font-size: 15px;
+}
+.footer-content small {
+    display: block;
+    margin-top: 40px;
+    opacity: 0.7;
+}
+.footer-box-btn {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+.footer-btn-1 a,.footer-btn-2 a {
+    display: block;
+    text-align: center;
+    width: 270px;
+    padding: 15px 0;
+    font-size: 16px;
+    border-radius: 40px;
+}
+.footer-btn-1 a {
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    transition:  all 0.3s;
+}
+.footer-btn-1 a:hover {
+    background-color: #ffffff;
+    color: #2f4e39;
+    opacity: 1;
+}
+.footer-btn-2 a  {
+    color: #2f4e39;
+    background-color: #ffffff;
+    transition:  all 0.3s;
+}
+.footer-btn-2 a:hover {
+    background-color: transparent;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+}
+
+.footer-menus {
+    width: 100%;
+}
+.footer-menu {
+    display: flex;
+    justify-content: flex-start;
+    padding: 0;
+    gap: 80px;
+}
+.footer-menu li a {
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 20px;
+    position: relative;
+    padding-bottom: 5px;
+}
+.footer-menu li a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;          
+    width: 0;         
+    height: 1px;        
+    background: #ffffff;   
+    transition: all 0.3s ease; 
+    transform: translateX(-50%); 
+}
+.footer-menu li a:hover::after {
+    width: 100%;
+}
+.footer-menu li a:hover {
+    opacity: 0.8;
+}
+.menu-sub-footer {
+    font-size: 11px;
+    margin-top: 8px;
+    opacity: 0.8;
+}
+@media screen and (max-width:767px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-content {
+        flex-basis: auto;
+        width: 100%;
+        margin-bottom: 50px;
+    }
+    .footer-content img {
+        margin: 0 auto; 
+    }
+    .footer-content small { 
+        margin-top: 25px;
+    }
+    .footer-box-btn { 
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 50px;
+    }
+    .footer-btn-1 a, 
+    .footer-btn-2 a {
+        width: 280px;
+        max-width: 90%;
+    }
+    .footer-menu { 
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+    .footer-menu li {
+        width: calc(50% - 15px); 
+    }
+    .footer-menu li a {
+        font-size: 18px; 
+    }
+}
